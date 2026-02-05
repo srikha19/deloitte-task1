@@ -1,0 +1,6 @@
+{
+  "deviceId": "ABC123",
+  "temperature": 22.5,
+  "pressure": 101.3,
+  "timestamp": 1582588963000
+}

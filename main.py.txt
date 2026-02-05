@@ -1,0 +1,37 @@
+import json
+from datetime import datetime, timezone
+
+# IMPLEMENT: Read data from data-1.json and convert timestamp to milliseconds
+def parse_data_1():
+    with open("data-1.json", "r") as f:
+        data = json.load(f)
+
+    iso_time = data["timestamp"]
+    dt = datetime.strptime(iso_time, "%Y-%m-%dT%H:%M:%S.%fZ")
+    dt = dt.replace(tzinfo=timezone.utc)
+    data["timestamp"] = int(dt.timestamp() * 1000)
+
+    return data
+
+
+# IMPLEMENT: Read data from data-2.json (already in milliseconds)
+def parse_data_2():
+    with open("data-2.json", "r") as f:
+        data = json.load(f)
+
+    return data
+
+
+def main():
+    data1 = parse_data_1()
+    data2 = parse_data_2()
+
+    # Both formats are now unified
+    with open("output.json", "w") as f:
+        json.dump(data1, f, indent=2)
+
+    print("Unified data written successfully.")
+
+
+if __name__ == "__main__":
+    main()
